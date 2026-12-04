@@ -1,0 +1,63 @@
+{
+  "coordinate": "World glTF/Three Y-up in metres, existing stage assembly coordinates",
+  "chair_recline": {
+    "pivot_world": [
+      1.82,
+      0.86,
+      -1.16
+    ],
+    "axis_world": [
+      1,
+      0,
+      0
+    ],
+    "rotation_range_rad": [
+      -0.3,
+      0
+    ],
+    "parts": [
+      "Reviewed012_back_upholstery",
+      "Reviewed012_continuous_back_shell",
+      "Reviewed012_headrest_adjustment_stem",
+      "Reviewed012_headrest_front",
+      "Reviewed012_headrest_rear_arm",
+      "Reviewed012_headrest_rear_shell"
+    ],
+    "method": "Create new unscaled THREE.Group at world pivot, scene.add(group), updateMatrixWorld(true), group.attach(each listed mesh) preserving world transforms. Animate group.rotation.x to negative angle to lean back toward room wall.",
+    "scope": "Illustrative kinematic articulation; pivot estimated from seat/back joint geometry, not a certified mechanism. Include headrest with back to avoid detachment; do not rotate entire chair."
+  },
+  "doctor_raise_hand": {
+    "pivot_world": [
+      0.454636,
+      1.777102,
+      0.787187
+    ],
+    "axis_world": [
+      0.965926,
+      0,
+      -0.258819
+    ],
+    "parts": [
+      "A009_Coat_sleeve.001",
+      "A009_Folded_cuff.001",
+      "A009_Palm.001",
+      "A009_Thumb.001",
+      "A009_Finger.004",
+      "A009_Finger.005",
+      "A009_Finger.006",
+      "A009_Finger.007"
+    ],
+    "shoulder_cap": "A009_Rounded_shoulder.001",
+    "method": "Treat sleeve+cuff+palm+thumb+four fingers as one rigid arm under estimated shoulder pivot. Use runtime world-axis rotation or derive local rig axis. Preserve original world transforms when attaching.",
+    "scope": "Toy gesture with rigid segmented arm, no anatomical skeleton. Check actor intersections at chosen angle; do not claim skinned animation."
+  },
+  "node_name_note": "glTF node names retain dots; Three.PropertyBinding.sanitizeNodeName may replace dots with underscores, so test exact names and sanitized form; assets Asset_### unaffected.",
+  "mirror": {
+    "file": "mirror.glb",
+    "surface_candidates": [
+      "reflective_glass"
+    ],
+    "note": "Actual prop node list in prop-provenance; inspect names before assigning reflective surface. Mirror optical effect must be implemented at runtime."
+  },
+  "dentition": "teeth.glb preserves labeled source names but does not establish clinically verified mixed dentition or tooth placement."
+}

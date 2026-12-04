@@ -1,0 +1,45 @@
+/* An ordinary region, not a modal: navigation remains visible and reachable. */
+#learningGuideToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-weight:650}
+#learningGuideToggle>span{display:grid;place-items:center;width:18px;height:18px;border:1px solid #809b87;border-radius:50%;font-size:12px;line-height:1}
+#learningGuideToggle[aria-expanded=true]{background:#e4eddd;border-color:#b9cbb7}
+#learningGuideToggle:disabled{cursor:default;opacity:.6}
+.learning-guide-toggle--floating{position:fixed;top:18px;right:18px;z-index:25}
+#learningGuide{--guide-ink:#2d5144;--guide-muted:#66786b;position:fixed;z-index:24;top:142px;left:28px;width:420px;max-width:calc(100vw - 56px);max-height:calc(100dvh - 166px);display:flex;flex-direction:column;color:var(--guide-ink);border:1px solid #ffffff;border-radius:25px;background:linear-gradient(145deg,#fffef8f7,#f4f4e9f5);box-shadow:0 20px 60px #27473424,0 3px 10px #2747340a;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);overflow:hidden;user-select:text;-webkit-user-select:text}
+#learningGuide[hidden],#learningGuide [hidden]{display:none!important}
+.learning-guide-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 24px 15px;flex:none;border-bottom:1px solid #dce4d28c}
+.learning-guide-eyebrow{display:block;color:#7a896d;font-size:10px;letter-spacing:1.1px;margin-bottom:7px}
+#learningGuideTitle{font-size:22px;line-height:1.35;letter-spacing:-.3px;margin:0;font-weight:700;max-width:330px}
+#learningGuideTitle:focus{outline:none}
+#learningGuide .learning-guide-close{flex:none;min-width:36px;min-height:36px;width:36px;height:36px;padding:0;border:1px solid #dce5d8;border-radius:50%;font-size:24px;font-weight:400;line-height:1;background:#f3f5eb;box-shadow:none;color:#657a6c}
+.learning-guide-body{padding:16px 24px 18px;overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#b9c9b3 transparent}
+#learningGuide p{font-size:13px;line-height:1.65;margin:0}
+#learningGuide .learning-guide-question{font-size:16px;line-height:1.5;font-weight:600;color:#335e4c;margin-bottom:15px}
+.learning-guide-why{padding-left:12px;border-left:3px solid #c4d3ad;margin-bottom:20px}
+.learning-guide-why>span,.learning-guide-step-heading{display:block;font-size:10px;font-weight:650;letter-spacing:.6px;color:#7e8a72;margin-bottom:5px}
+#learningGuide .learning-guide-why p{color:var(--guide-muted);font-size:12px}
+.learning-guide-steps{list-style:none;display:flex;flex-direction:column;gap:0;margin:0 0 16px;padding:0}
+.learning-guide-steps>li{display:grid;grid-template-columns:29px 1fr;align-items:start;gap:12px;padding:11px 0;border-bottom:1px solid #dce3d288;font-size:13px;line-height:1.6}
+.learning-guide-steps>li:last-child{border-bottom:0}
+.learning-guide-step-number{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e8eedc;color:#4c7559;font-size:10px;font-weight:750;letter-spacing:.3px}
+.learning-guide-steps strong{font-size:13px;font-weight:650}
+#learningGuide .learning-guide-steps p{font-size:12px;color:var(--guide-muted);margin-top:3px}
+.learning-guide-notice{display:flex;gap:10px;background:#edeeda;border:1px solid #e2e5cc;padding:11px 12px;border-radius:13px;color:#6b7656}
+.learning-guide-notice>span{color:#8e9c63;font-size:15px;line-height:1.5}
+.learning-guide-notice strong{display:block;font-size:10px;letter-spacing:.4px;margin-bottom:3px}
+#learningGuide .learning-guide-notice p{font-size:12px}
+.learning-guide-recap{margin-top:14px;font-size:11px;color:#637a65}
+.learning-guide-recap summary{cursor:pointer;min-height:30px;padding:6px 0}
+#learningGuide .learning-guide-recap p{padding:5px 0 0 12px;font-size:12px;color:var(--guide-muted)}
+.learning-guide-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:14px 24px 18px;border-top:1px solid #e1e6d7;background:#fbfbf0f5}
+#learningGuide .learning-guide-footer button{min-height:44px;border-radius:13px;padding:10px 14px;font-size:12px;box-shadow:none;white-space:nowrap}
+#learningGuide .learning-guide-demo{background:transparent;border-color:#d8e1cf;color:#607962}
+#learningGuide .learning-guide-begin{background:#355f4e;border-color:#355f4e;color:#fffced;flex:1;font-weight:650;display:flex;justify-content:center;gap:17px;align-items:center}
+#learningGuide .learning-guide-begin:hover{background:#426e59}
+#learningGuide button:focus-visible,#learningGuide summary:focus-visible,#learningGuideToggle:focus-visible{outline:3px solid #bd8c43;outline-offset:3px}
+@media(min-width:1150px){#learningGuide{top:132px;left:32px;width:430px;max-height:calc(100dvh - 156px)}}
+@media(max-width:700px){#learningGuide{top:110px;left:14px;width:calc(100vw - 28px);max-width:490px;max-height:calc(100dvh - 126px);border-radius:21px}.learning-guide-heading{padding:17px 19px 12px}#learningGuideTitle{font-size:20px}.learning-guide-body{padding:13px 19px 15px}.learning-guide-footer{padding:12px 19px 14px}.learning-guide-why{margin-bottom:13px}.learning-guide-steps>li{padding:9px 0}.learning-guide-steps{margin-bottom:12px}#learningGuideToggle{gap:4px;padding-left:8px;padding-right:8px}#learningGuideToggle>span{width:15px;height:15px;font-size:10px}}
+@media(max-width:420px){#learningGuideToggle>span{display:none}header .header-actions:has(#learningGuideToggle){gap:4px}#learningGuide{top:108px;max-height:calc(100dvh - 120px)}.learning-guide-heading{padding:15px 16px 11px}.learning-guide-body{padding:12px 16px}.learning-guide-footer{padding:11px 16px 13px;gap:7px}#learningGuide .learning-guide-footer button{padding:9px 10px;font-size:11px}#learningGuide .learning-guide-question{font-size:15px}}
+@media(max-height:560px){#learningGuide{top:82px;max-height:calc(100dvh - 94px)}.learning-guide-heading{padding-top:11px;padding-bottom:9px}#learningGuideTitle{font-size:18px}.learning-guide-eyebrow{margin-bottom:3px}.learning-guide-footer{padding-top:9px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#learningGuide button,#learningGuideToggle{transition:none!important}#learningGuide button:hover,#learningGuideToggle:hover{transform:none}}
+
+.learning-guide-current{margin:0 0 14px;padding:10px 12px;border:1px solid #cbdcc8;border-radius:12px;background:#e8f0e3}.learning-guide-current>span{display:block;font-size:10px;font-weight:650;color:#648267;margin-bottom:3px}#learningGuide .learning-guide-current p{font-size:12px;color:#365e46}.learning-guide-last{margin-top:8px;font-size:11px;color:#637a65}.learning-guide-last summary{cursor:pointer;min-height:30px;padding:6px 0}#learningGuide .learning-guide-last p{padding:5px 0 0 12px;font-size:12px;color:var(--guide-muted)}

@@ -1,0 +1,108 @@
+/* Centered translucent character dialogue & lab prompt: airy frosted glass, large legible typography. */
+#doctorCompanion{
+ position:fixed;z-index:9;top:auto;bottom:24px;left:50%;transform:translateX(-50%);
+ width:min(780px,calc(100vw - 56px));max-width:calc(100vw - 32px);
+ display:flex;align-items:flex-start;gap:15px;padding:16px 22px;
+ border:1px solid rgba(255,255,255,.66);border-radius:24px;
+ background:linear-gradient(135deg,rgba(255,253,246,.52),rgba(239,246,235,.46));
+ box-shadow:0 10px 34px rgba(36,74,56,.10);
+ backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);
+ color:#21463a;transition:background .22s ease,border-color .22s ease,opacity .2s ease
+}
+/* Guided walk and lab/mirror scenes float at top-center so the floor trail & workspace remain 100% open. */
+body[data-mode=tray] #doctorCompanion,
+#doctorCompanion[data-phase^="walk-"],
+#doctorCompanion[data-phase=direct],
+#doctorCompanion[data-phase=recognize],
+#doctorCompanion[data-phase=demo],
+#doctorCompanion[data-phase=try],
+#doctorCompanion[data-phase=result],
+#doctorCompanion[data-phase=choice]{
+ top:74px;bottom:auto;
+ width:min(760px,calc(100vw - 440px));max-width:calc(100vw - 36px);
+ padding:14px 20px;border-radius:22px
+}
+#doctorCompanion[hidden]{display:none!important}
+.doctor-avatar{
+ flex:none;width:44px;height:44px;display:grid;place-items:center;
+ background:rgba(216,234,219,.90);border:1px solid rgba(189,214,195,.92);border-radius:14px;
+ color:#255540;font-size:19px;font-weight:750;box-shadow:inset 0 1px rgba(255,255,255,.8)
+}
+.doctor-companion-body{min-width:0;flex:1}
+.doctor-companion-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#3d5c4c;font-size:13px;line-height:1.4;margin:0 0 6px}
+.doctor-speaker{font-weight:750;color:#214a3b;text-shadow:0 1px 8px rgba(255,253,245,.85)}
+.doctor-phase{padding:3px 10px;background:rgba(223,233,215,.85);border-radius:10px;color:#2d543a;font-size:12px;font-weight:650}
+.doctor-progress{margin-left:auto;font-size:12.5px;color:#4a6655;font-weight:500}
+#doctorCompanion h2{font-size:20px;line-height:1.34;margin:0 0 6px;font-weight:750;color:#1a3a2f;text-shadow:0 1px 10px rgba(255,253,245,.9)}
+#doctorCompanion p{font-size:15.5px;line-height:1.62;margin:0;color:#2b4b3d;font-weight:500;text-shadow:0 1px 8px rgba(255,253,245,.85)}
+.doctor-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.doctor-actions button{min-height:40px;padding:8px 18px;font-size:14px;font-weight:650;border:1px solid #2b5949;background:#2b5949;color:#fffdf1;border-radius:13px;box-shadow:0 4px 14px rgba(38,77,61,.16)}
+.doctor-actions button.secondary{border-color:rgba(195,213,188,.9);background:rgba(244,249,239,.82);color:#2d533d;box-shadow:none}
+.doctor-actions button:disabled{cursor:default;opacity:.55}
+.doctor-actions button:hover:enabled{background:#3a6d5b;transform:translateY(-1px)}
+.doctor-actions button.secondary:hover:enabled{background:rgba(232,242,224,.94)}
+.doctor-actions button:focus-visible{outline:3px solid #c48d3c;outline-offset:3px}
+#doctorCompanion .doctor-feedback{margin-top:9px;border-left:3px solid #d1963e;padding:8px 12px;background:rgba(255,242,216,.80);border-radius:0 10px 10px 0;color:#66451a;font-size:14px;line-height:1.58}
+body.doctor-guided #interactionCoach,body.doctor-guided #activity,body.doctor-guided #activityHint{display:none!important}
+body.doctor-guided:not(.is-paused) #caption{display:none!important}
+body.doctor-guided.is-paused #doctorCompanion{opacity:.52;pointer-events:none}
+body.doctor-guided.is-paused #caption{top:84px;bottom:auto}
+body[data-mode=tray].doctor-guided.is-paused #caption,
+body.doctor-guided.is-paused:has(#doctorCompanion[data-phase^="walk-"]) #caption{top:auto;bottom:34px}
+body.doctor-guided .tool-heading>span{display:none!important}
+body.learning-open #doctorCompanion{visibility:hidden}
+#doctorCompanion[data-speaker^="小禾"]{
+ background:linear-gradient(135deg,rgba(255,250,240,.56),rgba(248,239,222,.48));
+ border-color:rgba(255,247,232,.74)
+}
+#doctorCompanion[data-speaker^="小禾"] .doctor-avatar{background:rgba(245,222,194,.92);color:#7e4e21;border-color:rgba(226,195,157,.92)}
+#doctorCompanion[data-speaker^="小禾"] .doctor-speaker{color:#784a1e}
+#doctorCompanion[data-speaker^="小禾"] .doctor-phase{background:rgba(242,226,202,.88);color:#724b24}
+#doctorCompanion[data-phase=complete]{border-color:rgba(168,205,180,.85);box-shadow:0 12px 38px rgba(46,109,77,.18)}
+
+/* Only lock direct manipulation while an active demonstration or choice screen is playing. */
+body.teaching-watching:has(#doctorCompanion[data-phase=demo]) #viewport,body.teaching-watching:has(#doctorCompanion[data-phase=choice]) #viewport{pointer-events:none}
+body.teaching-watching:has(#doctorCompanion[data-phase=demo]) #toolbar,body.teaching-watching:has(#doctorCompanion[data-phase=choice]) #toolbar{visibility:hidden}
+
+@media(max-width:1180px){
+ body[data-mode=tray] #doctorCompanion,
+ #doctorCompanion[data-phase^="walk-"],
+ #doctorCompanion[data-phase=direct],
+ #doctorCompanion[data-phase=recognize],
+ #doctorCompanion[data-phase=demo],
+ #doctorCompanion[data-phase=try],
+ #doctorCompanion[data-phase=result],
+ #doctorCompanion[data-phase=choice]{
+  top:136px;width:min(720px,calc(100vw - 40px))
+ }
+}
+@media(max-width:760px){
+ #doctorCompanion,
+ body[data-mode=tray] #doctorCompanion,
+ #doctorCompanion[data-phase^="walk-"],
+ #doctorCompanion[data-phase=direct],
+ #doctorCompanion[data-phase=recognize],
+ #doctorCompanion[data-phase=demo],
+ #doctorCompanion[data-phase=try],
+ #doctorCompanion[data-phase=result],
+ #doctorCompanion[data-phase=choice]{
+  left:14px;right:14px;transform:none;width:auto;max-width:none;padding:12px 14px;gap:10px;border-radius:18px
+ }
+ #doctorCompanion{bottom:14px;top:auto}
+ body[data-mode=tray] #doctorCompanion,
+ #doctorCompanion[data-phase^="walk-"],
+ #doctorCompanion[data-phase=direct],
+ #doctorCompanion[data-phase=recognize],
+ #doctorCompanion[data-phase=demo],
+ #doctorCompanion[data-phase=try],
+ #doctorCompanion[data-phase=result],
+ #doctorCompanion[data-phase=choice]{top:112px;bottom:auto}
+ .doctor-avatar{width:34px;height:34px;border-radius:11px;font-size:15px}
+ .doctor-companion-meta{font-size:11.5px;margin-bottom:4px;gap:6px}
+ #doctorCompanion h2{font-size:17px}
+ #doctorCompanion p{font-size:14px}
+ .doctor-actions{margin-top:9px}
+ .doctor-actions button{min-height:36px;font-size:13px;padding:7px 13px}
+ .doctor-progress{font-size:11px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){#doctorCompanion,#doctorCompanion button{transition:none}}
